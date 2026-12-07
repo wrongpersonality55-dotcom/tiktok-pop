@@ -1,0 +1,19 @@
+{
+  "name": "Tikdrop – TikTok Video, Slideshow & Audio Saver",
+  "short_name": "Tikdrop",
+  "description": "Save TikTok videos, HD, slideshow photos and audio.",
+  "id": "/tikdrop",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#090910",
+  "theme_color": "#140f24",
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "share_target": {"action": "./index.html", "method": "GET", "params": {"title": "title", "text": "text", "url": "url"}}
+}

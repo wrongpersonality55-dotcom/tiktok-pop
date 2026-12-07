@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140f24">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Tikdrop">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Tikdrop – TikTok video, slideshow & audio saver</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#090910; --bg-1:#140f24;
+  --cyan:#00f2fe; --violet:#7c3aed; --rose:#f43f5e;
+  --glass:rgba(255,255,255,.055); --glass-2:rgba(255,255,255,.085);
+  --edge:rgba(255,255,255,.14); --ink:#f4f2fb; --ink-dim:rgba(244,242,251,.62);
+  --r-lg:26px; --r-md:16px; --r-sm:11px;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --serif:"Fraunces",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{color-scheme:dark}
+body{
+  min-height:100dvh;font-family:var(--sans);color:var(--ink);
+  background:linear-gradient(160deg,var(--bg-0),var(--bg-1));background-attachment:fixed;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  overflow-x:hidden;
+}
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.42;animation:drift 26s ease-in-out infinite alternate}
+.orb.a{width:46vmax;height:46vmax;background:var(--cyan);top:-14vmax;left:-10vmax;opacity:.28}
+.orb.b{width:42vmax;height:42vmax;background:var(--violet);top:20vh;right:-14vmax;animation-duration:32s}
+.orb.c{width:36vmax;height:36vmax;background:var(--rose);bottom:-14vmax;left:18vw;opacity:.3;animation-duration:38s}
+@keyframes drift{to{transform:translate3d(8vmax,-6vmax,0) scale(1.15)}}
+main{width:min(880px,100% - 2rem);margin:0 auto;padding:clamp(2rem,6vw,4.5rem) 0 2rem}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(2.3rem,7vw,4.2rem);line-height:1.02;letter-spacing:-.025em;max-width:13ch}
+.lede{margin-top:1rem;color:var(--ink-dim);font-size:clamp(1rem,2.4vw,1.15rem);max-width:46ch;line-height:1.55}
+.glass{
+  background:var(--glass);border:1px solid var(--edge);border-radius:var(--r-lg);
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 24px 60px -20px rgba(0,0,0,.6);
+  position:relative;overflow:hidden;
+}
+.glass.shine::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.09) 50%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease;pointer-events:none}
+.glass.shine:hover::after{transform:translateX(120%)}
+.bar{margin-top:2rem;padding:.6rem;display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.bar input{flex:1 1 220px;min-width:0;background:transparent;border:0;outline:0;color:var(--ink);font:inherit;font-size:1rem;padding:.8rem 1rem}
+.bar input::placeholder{color:rgba(244,242,251,.38)}
+.bar:focus-within{border-color:rgba(0,242,254,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 0 4px rgba(0,242,254,.1),0 24px 60px -20px rgba(0,0,0,.6)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;transition:transform .35s var(--spring),box-shadow .3s,background .3s}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.78rem 1.15rem;border-radius:var(--r-md);background:var(--glass-2);border:1px solid var(--edge);font-weight:500}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.13)}
+.btn:active{transform:scale(.97)}
+.btn.glow{background:linear-gradient(120deg,var(--violet),var(--rose));border-color:transparent;font-weight:600;box-shadow:0 8px 28px -6px rgba(124,58,237,.7)}
+.btn.glow:hover{box-shadow:0 12px 34px -4px rgba(244,63,94,.65)}
+.btn.cyan{background:linear-gradient(120deg,rgba(0,242,254,.22),rgba(124,58,237,.25));border-color:rgba(0,242,254,.4)}
+.btn.icon{padding:.7rem}
+.btn[disabled]{opacity:.55;pointer-events:none}
+svg{width:1.15em;height:1.15em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+[hidden]{display:none!important}
+#result{margin-top:1.4rem}
+.skeleton{padding:1.4rem;display:grid;grid-template-columns:120px 1fr;gap:1.2rem}
+.sk{border-radius:var(--r-sm);background:linear-gradient(90deg,rgba(255,255,255,.04),rgba(255,255,255,.14),rgba(255,255,255,.04));background-size:200% 100%;animation:pulse 1.3s linear infinite}
+@keyframes pulse{to{background-position:-200% 0}}
+.err{padding:1.1rem 1.3rem;border-color:rgba(244,63,94,.5);display:flex;gap:.8rem;align-items:flex-start;color:#ffd5dc}
+.card{padding:clamp(1rem,3vw,1.6rem)}
+.meta{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:1.3rem}
+.thumb{aspect-ratio:3/4;border-radius:var(--r-md);background:#000 center/cover;border:1px solid var(--edge)}
+.who{display:flex;align-items:center;gap:.7rem}
+.who img{width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);object-fit:cover}
+.who b{display:block;font-weight:600}.who span{color:var(--ink-dim);font-size:.9rem}
+.cap{margin:.9rem 0;line-height:1.5;color:rgba(244,242,251,.86);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.stats{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.chip{padding:.28rem .7rem;border-radius:99px;background:var(--glass-2);border:1px solid var(--edge);font-size:.82rem;color:var(--ink-dim)}
+.actions{display:flex;flex-direction:column;gap:.6rem;align-items:stretch}
+.actions .btn{justify-content:flex-start}
+.actions small{margin-left:auto;color:var(--ink-dim);font-size:.78rem}
+.grid{margin-top:1.3rem;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:.7rem}
+.img{position:relative;aspect-ratio:3/4;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--edge);background:#000}
+.img img{width:100%;height:100%;object-fit:cover}
+.img button{position:absolute;right:.4rem;bottom:.4rem;padding:.45rem;border-radius:10px;background:rgba(9,9,16,.7);backdrop-filter:blur(8px)}
+.badge{margin-top:1rem;padding:.7rem 1rem;border-radius:var(--r-md);background:rgba(0,242,254,.08);border:1px solid rgba(0,242,254,.3);display:flex;gap:.7rem;align-items:center;font-size:.92rem}
+.track{flex:1;height:5px;border-radius:9px;background:rgba(255,255,255,.12);overflow:hidden}
+.track i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--violet));transition:width .3s}
+h2{font-family:var(--serif);font-size:clamp(1.5rem,4vw,2rem);margin:3.4rem 0 1.2rem;letter-spacing:-.01em}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;list-style:none;padding:0}
+.steps li{padding:1.3rem}
+.num{display:grid;place-items:center;width:2.2rem;height:2.2rem;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--violet));color:#0a0a14;font-weight:700;margin-bottom:.9rem}
+.steps svg{width:1.6rem;height:1.6rem;color:var(--cyan);margin-bottom:.5rem;display:block}
+.steps h3{font-size:1.05rem;margin-bottom:.35rem}.steps p{color:var(--ink-dim);font-size:.93rem;line-height:1.5}
+footer{margin:3.4rem 0 1rem;padding:1.5rem 1.6rem;display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;align-items:center}
+footer b{font-family:var(--serif);font-size:1.25rem}
+footer p{color:var(--ink-dim);font-size:.9rem;line-height:1.5;max-width:52ch;margin-top:.3rem}
+#toasts{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;gap:.5rem;z-index:9;width:min(92vw,380px)}
+.toast{padding:.8rem 1.1rem;border-radius:var(--r-md);background:rgba(20,15,36,.85);border:1px solid var(--edge);backdrop-filter:blur(18px);animation:pop .5s var(--spring);font-size:.93rem}
+.toast.bad{border-color:rgba(244,63,94,.6)}.toast.ok{border-color:rgba(0,242,254,.5)}
+@keyframes pop{from{transform:translateY(16px) scale(.94);opacity:0}}
+@media(max-width:560px){.meta,.skeleton{grid-template-columns:1fr}.thumb{aspect-ratio:16/10}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><div class="orb a"></div><div class="orb b"></div><div class="orb c"></div></div>
+<main>
+  <h1>Save any TikTok, clean.</h1>
+  <p class="lede">Videos without the watermark, HD when it exists, slideshow photos, and the sound on its own.</p>
+
+  <button type="button" class="btn cyan" id="install" hidden style="margin-top:1.4rem"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg>Install app</button>
+
+  <form class="glass bar" id="form" autocomplete="off">
+    <input id="url" type="url" inputmode="url" placeholder="Paste a TikTok link" aria-label="TikTok link">
+    <button type="button" class="btn icon" id="clear" hidden aria-label="Clear"><svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <button type="button" class="btn" id="paste"><svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>Paste</button>
+    <button type="submit" class="btn glow" id="go"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>Fetch media</button>
+  </form>
+
+  <section id="result" aria-live="polite"></section>
+
+  <h2>How it works</h2>
+  <ol class="steps">
+    <li class="glass shine"><div class="num">1</div><svg viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><h3>Copy the TikTok link</h3><p>Tap Share in TikTok, then Copy link.</p></li>
+    <li class="glass shine"><div class="num">2</div><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M5 21h14"/></svg><h3>Paste and detect the format</h3><p>Video or photo slideshow, it is recognised automatically.</p></li>
+    <li class="glass shine"><div class="num">3</div><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><h3>Pick video, HD, images or audio</h3><p>Files save straight to your device.</p></li>
+  </ol>
+
+  <footer class="glass">
+    <div><b>Crafted &amp; Maintained by Ahmad</b><p>[CUSTOM_CREDIT_NOTE] A personal tool, built for saving my own clips and the ones I'm allowed to keep. Please respect creators' rights.</p></div>
+  </footer>
+</main>
+<div id="toasts"></div>
+
+<script>
+/* ---------- Config: swap the endpoint here ---------- */
+const API_CONFIG = {
+  endpoint: "https://www.tikwm.com/api/",
+  method: "POST",
+  buildBody: (url) => new URLSearchParams({ url, hd: "1" }),
+  // If the API sends relative paths, they get this prefix:
+  mediaBase: "https://www.tikwm.com",
+};
+
+const $ = (s) => document.querySelector(s);
+const urlEl = $("#url"), result = $("#result");
+const ico = {
+  dl: '<svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M5 21h14"/></svg>',
+  music: '<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+  img: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg>',
+  alert: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>',
+};
+
+/* ---------- Helpers ---------- */
+const esc = (s = "") => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const abs = (u) => (!u ? "" : u.startsWith("http") ? u : API_CONFIG.mediaBase + u);
+const fmt = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1) + "M" : n >= 1e3 ? (n / 1e3).toFixed(1) + "K" : String(n ?? 0));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+function toast(msg, kind = "") {
+  const t = document.createElement("div");
+  t.className = "toast " + kind; t.textContent = msg;
+  $("#toasts").append(t);
+  setTimeout(() => t.remove(), 3400);
+}
+
+const isTikTok = (u) => /^https?:\/\/((www|vm|vt|m)\.)?tiktok\.com\//i.test(u.trim());
+
+/* ---------- Parsing & type detection ---------- */
+async function fetchMedia(url) {
+  const res = await fetch(API_CONFIG.endpoint, {
+    method: API_CONFIG.method,
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: API_CONFIG.buildBody(url),
+  });
+  if (!res.ok) throw new Error("The parser service is not responding. Try again shortly.");
+  const json = await res.json();
+  if (json.code !== 0 || !json.data) throw new Error(json.msg && /private|unavailable|not/i.test(json.msg) ? "This post is private or unavailable." : "Couldn't read that link. Check it and try again.");
+  return normalize(json.data);
+}
+
+function normalize(d) {
+  const images = Array.isArray(d.images) ? d.images.map(abs) : [];
+  return {
+    type: images.length ? "slideshow" : "video",
+    id: d.id || Date.now(),
+    title: d.title || "",
+    cover: abs(d.cover || d.origin_cover),
+    duration: d.duration || 0,
+    author: { name: d.author?.nickname || "", handle: d.author?.unique_id || "", avatar: abs(d.author?.avatar) },
+    stats: { plays: d.play_count, likes: d.digg_count, comments: d.comment_count, shares: d.share_count },
+    video: abs(d.play), hd: abs(d.hdplay), size: d.size, hdSize: d.hd_size,
+    audio: abs(d.music_info?.play || d.music),
+    audioTitle: d.music_info?.title || "sound",
+    images,
+  };
+}
+
+/* ---------- Downloads (blob-assisted) ---------- */
+async function saveBlob(src, name) {
+  try {
+    const r = await fetch(src);
+    if (!r.ok) throw 0;
+    const blob = await r.blob();
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = name;
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    return true;
+  } catch {
+    window.open(src, "_blank", "noopener");  // fallback when CORS blocks the blob
+    return false;
+  }
+}
+const ext = (u, d) => (u.split("?")[0].match(/\.(jpe?g|png|webp|mp3|mp4|m4a)$/i) || [0, d])[1];
+const safe = (s) => (s || "tiktok").replace(/[^\w-]+/g, "_").slice(0, 40);
+
+async function run(btn, label, job) {
+  btn.disabled = true;
+  try { await job(); toast(label + " saved", "ok"); } catch (e) { toast("Download failed. Try again.", "bad"); }
+  btn.disabled = false;
+}
+
+/* ---------- Rendering ---------- */
+function skeleton() {
+  result.innerHTML = '<div class="glass skeleton"><div class="sk" style="aspect-ratio:3/4"></div><div style="display:grid;gap:.8rem;align-content:start"><div class="sk" style="height:44px;width:60%"></div><div class="sk" style="height:60px"></div><div class="sk" style="height:46px"></div><div class="sk" style="height:46px"></div></div></div>';
+}
+function showError(msg) {
+  result.innerHTML = `<div class="glass err">${ico.alert}<div>${esc(msg)}</div></div>`;
+}
+
+function render(m) {
+  const dur = m.duration ? Math.floor(m.duration / 60) + ":" + String(m.duration % 60).padStart(2, "0") : "";
+  const chips = [m.type === "slideshow" ? m.images.length + " photos" : dur, fmt(m.stats.plays) + " plays", fmt(m.stats.likes) + " likes", fmt(m.stats.comments) + " comments"].filter(Boolean)
+    .map((c) => `<span class="chip">${c}</span>`).join("");
+  const mb = (b) => (b ? `<small>${(b / 1048576).toFixed(1)} MB</small>` : "");
+  const actions = m.type === "video" ? `
+      <button class="btn cyan" data-a="video">${ico.dl}Download video (no watermark)${mb(m.size)}</button>
+      ${m.hd ? `<button class="btn glow" data-a="hd">${ico.dl}Download HD video (1080p)${mb(m.hdSize)}</button>` : ""}
+      <button class="btn" data-a="audio">${ico.music}Download audio (MP3)</button>` : `
+      <button class="btn cyan" data-a="images">${ico.img}Download all images (${m.images.length})</button>
+      <button class="btn" data-a="audio">${ico.music}Download song only (MP3)</button>
+      <button class="btn glow" data-a="both">${ico.dl}Download both together</button>`;
+  const grid = m.type === "slideshow" ? `<div class="grid">${m.images.map((u, i) => `<div class="img"><img src="${esc(u)}" alt="Slide ${i + 1}" loading="lazy" referrerpolicy="no-referrer"><button data-img="${i}" aria-label="Download image ${i + 1}">${ico.dl}</button></div>`).join("")}</div>` : "";
+
+  result.innerHTML = `<div class="glass card"><div class="meta">
+    <div class="thumb" style="background-image:url('${esc(m.cover)}')"></div>
+    <div><div class="who">${m.author.avatar ? `<img src="${esc(m.author.avatar)}" alt="" referrerpolicy="no-referrer">` : ""}<div><b>${esc(m.author.name)}</b><span>@${esc(m.author.handle)}</span></div></div>
+    <p class="cap">${esc(m.title) || "No caption"}</p><div class="stats">${chips}</div><div class="actions">${actions}</div></div></div>
+    ${grid}<div id="status"></div></div>`;
+
+  const base = safe(m.author.handle) + "_" + m.id;
+  const status = (txt, p) => { $("#status").innerHTML = `<div class="badge"><span>${txt}</span><div class="track"><i style="width:${p}%"></i></div></div>`; };
+  const imgs = async (withAudio) => {
+    const jobs = m.images.map((u, i) => [u, `${base}_${String(i + 1).padStart(2, "0")}.${ext(u, "jpg")}`]);
+    if (withAudio) jobs.push([m.audio, `${base}_audio.mp3`]);
+    for (let i = 0; i < jobs.length; i++) {
+      status(`Saving ${i + 1} of ${jobs.length}`, (i / jobs.length) * 100);
+      await saveBlob(...jobs[i]); await sleep(450);
+    }
+    status("All files saved", 100);
+  };
+
+  result.onclick = (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    if (b.dataset.img) return saveBlob(m.images[+b.dataset.img], `${base}_${+b.dataset.img + 1}.${ext(m.images[+b.dataset.img], "jpg")}`);
+    const a = b.dataset.a;
+    if (a === "video") run(b, "Video", () => saveBlob(m.video, base + ".mp4"));
+    if (a === "hd") run(b, "HD video", () => saveBlob(m.hd, base + "_hd.mp4"));
+    if (a === "audio") run(b, "Audio", () => saveBlob(m.audio, base + ".mp3"));
+    if (a === "images") run(b, "Images", () => imgs(false));
+    if (a === "both") run(b, "Images and audio", () => imgs(true));
+  };
+}
+
+/* ---------- Wiring ---------- */
+$("#form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const url = urlEl.value.trim();
+  if (!isTikTok(url)) return toast("That doesn't look like a TikTok link.", "bad");
+  $("#go").disabled = true; skeleton();
+  try { render(await fetchMedia(url)); }
+  catch (err) { showError(err instanceof TypeError ? "Network blocked the request. Check your connection or the API endpoint." : err.message); }
+  $("#go").disabled = false;
+});
+$("#paste").onclick = async () => {
+  try { urlEl.value = (await navigator.clipboard.readText()).trim(); urlEl.dispatchEvent(new Event("input")); if (isTikTok(urlEl.value)) $("#form").requestSubmit(); }
+  catch { toast("Clipboard access was denied. Paste manually.", "bad"); }
+};
+urlEl.addEventListener("input", () => { $("#clear").hidden = !urlEl.value; });
+$("#clear").onclick = () => { urlEl.value = ""; $("#clear").hidden = true; result.innerHTML = ""; urlEl.focus(); };
+
+/* ---------- PWA: service worker, install button, share target ---------- */
+if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+let deferredInstall;
+window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredInstall = e; $("#install").hidden = false; });
+$("#install").onclick = async () => { if (!deferredInstall) return; deferredInstall.prompt(); await deferredInstall.userChoice; deferredInstall = null; $("#install").hidden = true; };
+window.addEventListener("appinstalled", () => { $("#install").hidden = true; toast("Installed. Find Tikdrop on your home screen.", "ok"); });
+(() => { // links shared from TikTok's Share sheet arrive as ?url= or ?text=
+  const q = new URLSearchParams(location.search);
+  const hit = [q.get("url"), q.get("text"), q.get("title")].map((v) => (v || "").match(/https?:\/\/\S*tiktok\.com\/\S+/i)).find(Boolean);
+  if (hit) { urlEl.value = hit[0]; $("#clear").hidden = false; $("#form").requestSubmit(); history.replaceState(null, "", location.pathname); }
+})();
+</script>
+</body>
+</html>
